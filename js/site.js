@@ -1,6 +1,7 @@
 /* TMS site script: video windows and the mailto contact form. No dependencies. */
 (function () {
   'use strict';
+  var zh = /^zh/i.test(document.documentElement.lang);
 
   /* ---- video windows ---------------------------------------------------
      Markup ships with `controls` so the films are usable without JS.
@@ -35,8 +36,8 @@
     function label() {
       var paused = v.paused;
       btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      btn.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + name);
-      btn.lastChild.textContent = paused ? 'Play' : 'Pause';
+      btn.setAttribute('aria-label', (zh ? (paused ? '播放' : '暫停') : (paused ? 'Play ' : 'Pause ')) + name);
+      btn.lastChild.textContent = zh ? (paused ? '播放' : '暫停') : (paused ? 'Play' : 'Pause');
     }
     function play() {
       if (v.readyState < 3) win.classList.add('is-loading');
@@ -98,9 +99,19 @@
       e.preventDefault();
       var f = new FormData(form);
       var tool = f.get('request') === 'tool', proc = f.get('request') === 'process';
-      var subject = (tool ? 'Tool for testing' : proc ? 'Process we already run' : 'Drawing for prototyping') +
+      var subject = (zh ? (tool ? '寄刀具測試' : proc ? '改善現有製程' : '寄圖面打樣') : tool ? 'Tool for testing' : proc ? 'Process we already run' : 'Drawing for prototyping') +
         (f.get('company') ? ' - ' + f.get('company') : '');
-      var body = [
+      var body = (zh ? [
+        '需求：' + (tool ? '寄刀具來測試' : proc ? '改善現有的加工製程' : '寄圖面打樣'),
+        '姓名：' + (f.get('name') || ''),
+        '公司：' + (f.get('company') || ''),
+        'Email：' + (f.get('email') || ''),
+        (tool ? '刀具與工件材料：' : proc ? '材料、零件與目前刀具：' : '材料與零件：') + (f.get('subject') || ''),
+        '',
+        f.get('message') || '',
+        '',
+        tool ? '' : proc ? '（請在這封信附上圖面與目前的程式條件）' : '（請在這封信附上圖面）'
+      ] : [
         'Request: ' + (tool ? 'Send a tool for testing' : proc ? 'Improve a process we already run' : 'Send a drawing for prototyping'),
         'Name: ' + (f.get('name') || ''),
         'Company: ' + (f.get('company') || ''),
@@ -110,7 +121,7 @@
         f.get('message') || '',
         '',
         tool ? '' : proc ? '(Please attach the drawing and your current program conditions to this email.)' : '(Please attach the drawing to this email.)'
-      ].join('\r\n');
+      ]).join('\r\n');
       location.href = 'mailto:' + form.getAttribute('data-mailto') +
         '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       var note = form.querySelector('[data-sent]');

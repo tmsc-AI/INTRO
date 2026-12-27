@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沃龍工業｜實測切削力的 CNC 打樣與刀具測試</title>
+<meta name="description" content="把圖面或刀具寄給沃龍工業。我們為難加工零件開發製程，用感測刀把測試刀具，並把數據和零件一起交付。">
+<link rel="canonical" href="https://tmsc-ai.github.io/INTRO/zh/">
+<link rel="alternate" hreflang="en" href="https://tmsc-ai.github.io/INTRO/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tmsc-ai.github.io/INTRO/zh/">
+<link rel="alternate" hreflang="x-default" href="https://tmsc-ai.github.io/INTRO/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="沃龍工業 TMS">
+<meta property="og:title" content="沃龍工業｜實測切削力的 CNC 打樣與刀具測試">
+<meta property="og:description" content="把圖面或刀具寄給沃龍工業。我們為難加工零件開發製程，用感測刀把測試刀具，並把數據和零件一起交付。">
+<meta property="og:url" content="https://tmsc-ai.github.io/INTRO/zh/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://tmsc-ai.github.io/INTRO/assets/video/cooling-part-5axis.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#dfe2dd">
+<link rel="icon" href="../assets/logo/tms-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.tmsgroup.tw/#org", "name": "Taiwan Machine Sensory Co., Ltd.", "alternateName": "TMS", "url": "https://www.tmsgroup.tw/", "logo": "https://www.tmsgroup.tw/assets/logo/tms-logo.svg", "email": "frank@tmsgroup.tw", "foundingDate": "2024", "founder": {"@type": "Person", "name": "Frank Tseng", "jobTitle": "Founder and CEO"}, "address": {"@type": "PostalAddress", "addressCountry": "TW"}}, {"@type": "Service", "name": "Low-volume, high-mix CNC process development and prototyping", "provider": {"@id": "https://www.tmsgroup.tw/#org"}, "url": "https://www.tmsgroup.tw/prototyping.html", "description": "Send a drawing. Toolpath and cutting force are simulated in FormuCut, then the part is test-cut with a force-sensing tool holder. The part and its cutting conditions are delivered together."}, {"@type": "Service", "name": "Tool parameter and tool-life testing", "provider": {"@id": "https://www.tmsgroup.tw/#org"}, "url": "https://www.tmsgroup.tw/tool-testing.html", "description": "Send cutting tools. Cutting force is measured on a machine tool with the Smart Tool Holder in structured trials. Force data, tool-life data and recommended cutting parameters are delivered."}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="rail">
+<div class="wrap rail__in">
+<a class="brand" href="index.html" aria-label="沃龍工業首頁"><span class="logo"><img src="../assets/logo/tms-logo.svg" alt="" width="1922" height="1412"></span><span class="brand__name">沃龍工業</span></a>
+<nav aria-label="主選單">
+<ul>
+<li><a href="prototyping.html">打樣</a></li>
+<li><a href="tool-testing.html">刀具測試</a></li>
+<li class="nav__contact"><a href="#contact">聯絡我們</a></li>
+<li><a class="lang" href="../index.html" lang="en" hreflang="en">English</a></li>
+<li><a class="btn" href="#contact" data-intent="drawing">寄圖面</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+<div class="win" data-video="加工影片">
+<video muted playsinline loop controls preload="none" poster="../assets/video/cooling-part-5axis.jpg" aria-label="切削液下五軸加工鋁合金液冷零件"><source src="../assets/video/cooling-part-5axis.mp4" type="video/mp4"></video>
+<div class="win__shade"></div>
+<div class="win__text">
+<h1 id="hero-h">寄來圖面，拿回零件和<wbr>加工它的切削條件。</h1>
+<p class="lede">我們為少量多樣的零件開發加工製程，每次試切都在刀把上量測切削力。</p>
+<p class="lede">畫面中是 GPU 伺服器用的鋁合金液冷零件，正在五軸加工。</p>
+<div class="btns">
+<a class="btn btn--oil" href="#contact" data-intent="drawing">寄圖面</a>
+<a class="btn btn--glass" href="#contact" data-intent="tool">寄刀具來測試</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="ti-h">
+<div class="wrap">
+<div class="win win--wide">
+<img src="../assets/img/photo-holder-in-machine.jpg" alt="裝在機台主軸上的智慧刀把，夾持四刃端銑刀，狀態燈亮起" width="2400" height="1030" loading="lazy">
+<div class="win__shade"></div>
+<div class="win__text"><h2 id="ti-h">鈦合金：一次短時間試切，程式設定的<wbr>材料移除率<wbr>達到我們起始參數的 3 倍。</h2></div>
+</div>
+<dl class="dro" aria-label="鈦合金試切：起始參數與新參數">
+<div><dt>主軸轉速</dt><dd><span class="was">2,546 →</span> 4,775<span class="u">rpm</span></dd></div>
+<div><dt>進給</dt><dd><span class="was">305 →</span> 458<span class="u">mm/min</span></dd></div>
+<div><dt>切寬</dt><dd><span class="was">0.5 →</span> 1.0<span class="u">mm</span></dd></div>
+<div><dt>程式設定的材料移除率</dt><dd><span class="was">2,288 →</span> 6,870<span class="u">mm³/min</span></dd></div>
+</dl>
+<p class="body">Ti-6Al-4V 側銑，Ø10 mm 四刃端銑刀，同一支刀、同一台機台，切深最大 15 mm。這次沒有量測刀具磨耗、壽命與成本。</p>
+<div class="ti__data">
+<div class="screen">
+<h3>轉速 4,775 rpm、進給 458 mm/min、切寬 1.0 mm，連續 14 道的刀把訊號，每一道都<wbr>重複相同的波形。</h3>
+<div class="chart" role="img" aria-label="同一組參數連續 14 道的刀把訊號（感測器原始值）。每一道是一個脈波，各道波形重複。">
+<div class="chart__yt">刀把訊號（感測器原始值）</div>
+<div class="chart__yax"><span style="bottom:0.0%">0</span><span style="bottom:25.0%">200</span><span style="bottom:50.0%">400</span><span style="bottom:75.0%">600</span><span style="bottom:100.0%">800</span></div>
+<div class="chart__plot" style="--ar:2.5">
+<svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="1000" y1="300.0" y2="300.0" stroke="#343d3f" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="200.0" y2="200.0" stroke="#343d3f" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="100.0" y2="100.0" stroke="#343d3f" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="0.0" y2="0.0" stroke="#343d3f" stroke-width="1" vector-effect="non-scaling-stroke"/><polyline points="0.0,396.2 3.5,396.6 7.0,396.5 10.5,395.9 14.0,396.6 17.5,246.7 21.1,173.7 24.6,130.9 28.1,113.1 31.6,94.7 35.1,81.6 38.6,73.9 42.1,73.7 45.6,81.4 49.1,93.4 52.6,110.9 56.1,143.9 59.6,164.2 63.2,178.6 66.7,236.1 70.2,393.4 73.7,397.3 77.2,397.4 80.7,250.0 84.2,136.4 87.7,133.4 91.2,114.4 94.7,92.7 98.2,69.7 101.8,61.4 105.3,57.4 108.8,60.6 112.3,75.9 115.8,96.6 119.3,111.6 122.8,142.4 126.3,189.4 129.8,316.5 133.3,397.9 136.8,397.5 140.4,397.6 143.9,397.8 147.4,397.1 150.9,397.1 154.4,398.3 157.9,397.6 161.4,367.4 164.9,221.0 168.4,149.2 171.9,121.1 175.4,96.6 178.9,81.1 182.5,68.9 186.0,61.4 189.5,66.6 193.0,73.4 196.5,83.8 200.0,109.5 203.5,131.8 207.0,140.9 210.5,193.6 214.0,392.9 217.5,397.8 221.1,397.9 224.6,243.2 228.1,140.8 231.6,129.4 235.1,114.7 238.6,86.6 242.1,68.6 245.6,59.9 249.1,55.2 252.6,58.0 256.1,71.2 259.6,88.8 263.2,102.2 266.7,132.4 270.2,172.3 273.7,283.9 277.2,391.8 280.7,398.1 284.2,397.7 287.7,398.2 291.2,398.1 294.7,398.1 298.2,397.4 301.8,397.5 305.3,329.9 308.8,202.4 312.3,149.7 315.8,116.3 319.3,95.1 322.8,80.0 326.3,67.4 329.8,60.9 333.3,64.4 336.8,72.2 340.4,81.2 343.9,112.6 347.4,129.9 350.9,140.1 354.4,180.4 357.9,367.6 361.4,398.6 364.9,397.9 368.4,295.3 371.9,140.6 375.4,127.1 378.9,112.1 382.5,85.9 386.0,69.2 389.5,61.1 393.0,55.7 396.5,58.6 400.0,70.6 403.5,90.5 407.0,106.9 410.5,138.1 414.0,167.0 417.5,259.4 421.1,391.1 424.6,398.5 428.1,398.6 431.6,398.4 435.1,398.3 438.6,398.4 442.1,398.3 445.6,398.2 449.1,336.4 452.6,212.0 456.1,160.1 459.6,125.6 463.2,98.9 466.7,83.0 470.2,68.0 473.7,61.9 477.2,67.1 480.7,72.4 484.2,85.5 487.7,106.0 491.2,129.9 494.7,141.4 498.2,172.4 501.8,379.3 505.3,398.6 508.8,398.9 512.3,269.4 515.8,142.9 519.3,126.6 522.8,111.9 526.3,91.4 529.8,69.1 533.3,61.1 536.8,57.3 540.4,60.4 543.9,71.0 547.4,87.1 550.9,108.9 554.4,131.6 557.9,166.8 561.4,276.4 564.9,389.4 568.4,398.4 571.9,398.4 575.4,398.0 578.9,398.6 582.5,398.8 586.0,398.8 589.5,398.4 593.0,359.4 596.5,205.7 600.0,152.2 603.5,131.9 607.0,98.1 610.5,85.2 614.0,68.8 617.5,61.4 621.1,67.0 624.6,72.2 628.1,82.2 631.6,100.4 635.1,128.1 638.6,141.2 642.1,178.4 645.6,360.7 649.1,398.6 652.6,398.6 656.1,310.9 659.6,152.7 663.2,131.6 666.7,110.2 670.2,92.1 673.7,70.7 677.2,63.1 680.7,56.8 684.2,59.8 687.7,69.4 691.2,89.4 694.7,103.8 698.2,136.6 701.8,175.2 705.3,261.1 708.8,387.1 712.3,398.4 715.8,398.5 719.3,398.4 722.8,398.6 726.3,398.4 729.8,398.4 733.3,397.9 736.8,361.8 740.4,209.5 743.9,162.9 747.4,125.2 750.9,100.9 754.4,85.2 757.9,72.4 761.4,61.1 764.9,67.4 768.4,73.2 771.9,84.8 775.4,105.4 778.9,125.7 782.5,139.8 786.0,165.1 789.5,351.1 793.0,397.9 796.5,398.2 800.0,335.9 803.5,156.9 807.0,123.8 810.5,109.8 814.0,89.4 817.5,70.2 821.1,60.8 824.6,57.1 828.1,56.8 831.6,68.7 835.1,84.4 838.6,101.6 842.1,132.3 845.6,159.2 849.1,252.1 852.6,389.8 856.1,398.0 859.6,398.1 863.2,398.1 866.7,398.1 870.2,398.2 873.7,398.4 877.2,398.3 880.7,375.6 884.2,230.6 887.7,159.4 891.2,127.6 894.7,100.1 898.2,83.4 901.8,68.5 905.3,59.8 908.8,62.2 912.3,68.3 915.8,77.3 919.3,99.1 922.8,125.9 926.3,138.3 929.8,162.6 933.3,328.2 936.8,398.4 940.4,398.2 943.9,354.7 947.4,151.1 950.9,135.6 954.4,122.1 957.9,91.2 961.4,74.6 964.9,62.4 968.4,55.6 971.9,57.4 975.4,67.8 978.9,83.6 982.5,97.7 986.0,128.8 989.5,166.1 993.0,228.4 996.5,367.7 1000.0,397.9" fill="none" stroke="#e6d37a" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+</div>
+<div class="chart__xax"><span style="left:0.0%">0</span><span style="left:14.04%">20</span><span style="left:28.07%">40</span><span style="left:42.11%">60</span><span style="left:56.14%">80</span><span style="left:70.18%">100</span><span style="left:84.21%">120</span><span style="left:98.25%">140</span></div>
+<div class="chart__xt">時間（秒）</div>
+</div>
+</div>
+<div>
+<figure class="win win--formucut" data-video="FormuCut 動畫">
+<video muted playsinline loop controls preload="none" poster="../assets/video/formucut-toolpath.jpg" aria-label="FormuCut 銑削零件的刀具路徑模擬"><source src="../assets/video/formucut-toolpath.mp4" type="video/mp4"></video>
+</figure>
+<p class="body">試切之前，先用我們自家的軟體 FormuCut 模擬刀具路徑與沿途的切削力。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="imp-h">
+<div class="wrap duo">
+<div class="duo__win">
+<div class="win win--tall" data-video="葉輪影片">
+<video muted playsinline loop controls preload="none" poster="../assets/video/impeller-5axis-nobrand.jpg" aria-label="大量切削液下五軸加工葉輪"><source src="../assets/video/impeller-5axis-nobrand.mp4" type="video/mp4"></video>
+<div class="win__shade"></div>
+<div class="win__text"><h2 id="imp-h">在大量切削液下<wbr>五軸加工的葉輪。</h2></div>
+</div>
+</div>
+<div class="stack">
+<h3>樣件怎麼做出來</h3>
+<ol class="seq">
+<li><div>你寄來圖面<span>註明材料與數量。</span></div></li>
+<li><div>FormuCut 模擬刀具路徑與切削力<span>在實際切削之前完成。</span></div></li>
+<li><div>我們用智慧刀把試切<span>邊切邊量切削力，並調整參數。</span></div></li>
+<li><div>你收到零件和它的加工條件<span>兩者一起交付。</span></div></li>
+</ol>
+<div class="btns"><a class="btn btn--line" href="prototyping.html">看打樣流程</a></div>
+</div>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="run-h">
+<div class="wrap cols">
+<div class="stack">
+<h2 id="run-h">加工廠：寄來正在生產的零件，拿回它的加工條件。</h2>
+<p>已經在生產的零件，請寄來圖面、材料，以及目前使用的刀具與程式條件。我們用智慧刀把試切，再把加工條件交給你。</p>
+<div class="btns"><a class="btn btn--line" href="#contact" data-intent="process">寄來正在生產的零件</a></div>
+</div>
+<ol class="seq">
+<li><div>你寄來圖面和材料<span>正在生產的零件即可。</span></div></li>
+<li><div>你提供目前的刀具與程式條件<span>主軸轉速、進給、切寬與切深。</span></div></li>
+<li><div>我們用智慧刀把試切<span>邊切邊量切削力，並調整參數。</span></div></li>
+<li><div>你收到加工條件<span>來自這次試切。</span></div></li>
+</ol>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="sic-h">
+<div class="wrap duo duo--flip">
+<div class="duo__win">
+<div class="win win--small" data-video="碳化矽影片">
+<video muted playsinline loop controls preload="none" poster="../assets/video/sic-machining-portrait.jpg" aria-label="在濃厚切削液霧中加工碳化矽"><source src="../assets/video/sic-machining-portrait.mp4" type="video/mp4"></video>
+</div>
+</div>
+<div>
+<h2 id="sic-h">碳化矽：從切削力訊號<wbr>判斷鑽石刀具的磨耗終點。</h2>
+<dl class="dro dro--big">
+<div><dt>磨耗測試所需時間</dt><dd><span class="was">3 個月 →</span> 3 週</dd></div>
+</dl>
+<p class="body">過去是由技術人員聽切削聲音來判斷終點。</p>
+</div>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="al-h">
+<div class="wrap cols">
+<div class="win win--photo">
+<img src="../assets/img/photo-ceramic-test-setup.jpg" alt="機台內的陶瓷測試架設：感測刀把、切削液噴嘴與夾持好的工件" width="958" height="1154" loading="lazy">
+<div class="win__shade"></div>
+<div class="win__text"><h2 id="al-h">氧化鋁陶瓷：看切削力曲線，就知道何時<wbr>該換鑽石刀具。</h2></div>
+</div>
+<div>
+<p class="body" style="margin:0 0 16px">這是蝕刻設備用的氧化鋁陶瓷耗材，以鑽石刀具加工。</p>
+<div class="screen">
+<h3>切削力<wbr>隨切削距離上升，<wbr>依序經過三個階段。</h3>
+<div class="chart chart--noax" role="img" aria-label="鑽石刀具加工氧化鋁陶瓷時，切削力隨切削距離上升，依序標出輕微磨耗、表面堵塞、金屬基體磨耗三個階段。">
+<div class="chart__yt">切削力</div>
+<div class="chart__yax"></div>
+<div class="chart__plot" style="--ar:2.1">
+<span class="band" style="left:1.05%;width:4.21%"><b style="white-space:nowrap;left:6px;top:8px">輕微磨耗</b></span><span class="band" style="left:31.58%;width:4.21%"><b style="white-space:nowrap;left:6px;top:8px">表面堵塞</b></span><span class="band" style="left:86.32%;width:11.57%"><b style="white-space:nowrap;left:auto;right:6px;top:auto;bottom:8px;text-align:right">金屬基體磨耗</b></span>
+<svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><polyline points="10.5,350.9 21.1,294.5 31.6,280.0 52.6,254.5 105.3,212.7 157.9,192.7 210.5,172.7 263.2,158.2 315.8,145.5 368.4,134.5 473.7,136.4 526.3,125.5 631.6,110.9 736.8,96.4 842.1,76.4 894.7,69.1 947.4,58.2" fill="none" stroke="#e6d37a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+<span class="dot" style="left:1.05%;top:87.73%"></span><span class="dot" style="left:2.11%;top:73.64%"></span><span class="dot" style="left:3.16%;top:70.0%"></span><span class="dot" style="left:5.26%;top:63.64%"></span><span class="dot" style="left:10.53%;top:53.18%"></span><span class="dot" style="left:15.79%;top:48.18%"></span><span class="dot" style="left:21.05%;top:43.18%"></span><span class="dot" style="left:26.32%;top:39.55%"></span><span class="dot" style="left:31.58%;top:36.36%"></span><span class="dot" style="left:36.84%;top:33.64%"></span><span class="dot" style="left:47.37%;top:34.09%"></span><span class="dot" style="left:52.63%;top:31.36%"></span><span class="dot" style="left:63.16%;top:27.730000000000004%"></span><span class="dot" style="left:73.68%;top:24.090000000000003%"></span><span class="dot" style="left:84.21%;top:19.090000000000003%"></span><span class="dot" style="left:89.47%;top:17.269999999999996%"></span><span class="dot" style="left:94.74%;top:14.549999999999997%"></span>
+</div>
+<div class="chart__xt" style="margin-top:8px">切削距離</div>
+</div>
+</div>
+<div class="scans">
+<figure><img src="../assets/img/scan-diamond-slight.jpg" alt="輕微磨耗階段的鑽石刀面 3D 掃描" width="386" height="285" loading="lazy"><figcaption>輕微磨耗</figcaption></figure>
+<figure><img src="../assets/img/scan-diamond-clogged.jpg" alt="表面堵塞的鑽石刀面 3D 掃描" width="397" height="293" loading="lazy"><figcaption>表面堵塞</figcaption></figure>
+<figure><img src="../assets/img/scan-diamond-critical.jpg" alt="金屬基體磨耗的鑽石刀面 3D 掃描" width="416" height="293" loading="lazy"><figcaption>金屬基體磨耗</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scene cast" aria-labelledby="tt-h">
+<div class="wrap">
+<div class="tt__head">
+<div class="stack">
+<h2 id="tt-h">刀具商：寄來刀具，拿回實測的<wbr>切削力數據。</h2>
+<p>我們把你的刀具裝上智慧刀把，在工具機上做結構化試驗，例如以田口 L18 安排主軸轉速、每刃進給、切寬與切深。你會收到實測的切削力、磨耗紀錄，以及數據支持的切削參數。錄影畫面是切削當下的即時刀把訊號。</p>
+<div class="btns">
+<a class="btn btn--oil" href="#contact" data-intent="tool">寄刀具來測試</a>
+<a class="btn btn--glass" href="tool-testing.html">看刀具測試流程</a>
+</div>
+</div>
+<div class="wear">
+<figure><div class="win"><img src="../assets/img/photo-wear-22um.jpg" alt="磨耗帶 22 µm 的刀刃" width="841" height="650" loading="lazy"></div><figcaption>後刀面磨耗 22 µm</figcaption></figure>
+<figure><div class="win"><img src="../assets/img/photo-wear-83um.jpg" alt="磨耗帶 83 µm 的刀刃" width="842" height="650" loading="lazy"></div><figcaption>後刀面磨耗 83 µm</figcaption></figure>
+</div>
+</div>
+<dl class="dro" aria-label="實測的磨耗與切削力">
+<div><dt>後刀面磨耗</dt><dd><span class="was">22 →</span> 83<span class="u">µm</span></dd></div>
+<div><dt>切削力係數（約）</dt><dd><span class="was">1,377 →</span> 1,464<span class="u">N/mm²</span></dd></div>
+</dl>
+<div class="tt__ev">
+<div class="screen">
+<h3>刀刃越磨耗，切削力係數越高。兩次試驗趨勢一致。</h3>
+<div class="key"><span>試驗 1</span><span style="--c:var(--emulsion)">試驗 2</span></div>
+<div class="chart" role="img" aria-label="兩次試驗的切削力係數與後刀面磨耗。磨耗從 22 µm 到 83 µm，係數從約 1,377 升到約 1,464 N/mm²。">
+<div class="chart__yt">切削力係數（N/mm²）</div>
+<div class="chart__yax" style="width:3rem"><span style="bottom:0.0%">1,360</span><span style="bottom:33.33%">1,400</span><span style="bottom:66.67%">1,440</span><span style="bottom:100.0%">1,480</span></div>
+<div class="chart__plot" style="--ar:2">
+<svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="1000" y1="266.7" y2="266.7" stroke="#343d3f" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="133.3" y2="133.3" stroke="#343d3f" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="1000" y1="0.0" y2="0.0" stroke="#343d3f" stroke-width="1" vector-effect="non-scaling-stroke"/><polyline points="87.5,343.3 137.5,320.0 212.5,296.7 375.0,233.3 525.0,193.3 650.0,166.7 712.5,136.7 850.0,53.3" fill="none" stroke="#e6d37a" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><polyline points="75.0,333.3 112.5,306.7 237.5,280.0 325.0,246.7 500.0,220.0 612.5,180.0 687.5,133.3 850.0,56.7 887.5,40.0 950.0,13.3" fill="none" stroke="#a4cfdc" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+<span class="dot" style="left:8.75%;top:85.83%;--c:var(--oil)"></span><span class="dot" style="left:13.75%;top:80.0%;--c:var(--oil)"></span><span class="dot" style="left:21.25%;top:74.17%;--c:var(--oil)"></span><span class="dot" style="left:37.5%;top:58.33%;--c:var(--oil)"></span><span class="dot" style="left:52.5%;top:48.33%;--c:var(--oil)"></span><span class="dot" style="left:65.0%;top:41.67%;--c:var(--oil)"></span><span class="dot" style="left:71.25%;top:34.17%;--c:var(--oil)"></span><span class="dot" style="left:85.0%;top:13.329999999999998%;--c:var(--oil)"></span><span class="dot dot--sq" style="left:7.5%;top:83.33%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:11.25%;top:76.67%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:23.75%;top:70.0%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:32.5%;top:61.67%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:50.0%;top:55.0%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:61.25%;top:45.0%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:68.75%;top:33.33%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:85.0%;top:14.170000000000002%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:88.75%;top:10.0%;--c:var(--emulsion)"></span><span class="dot dot--sq" style="left:95.0%;top:3.3299999999999983%;--c:var(--emulsion)"></span>
+</div>
+<div class="chart__xax"><span style="left:6.25%">20</span><span style="left:31.25%">40</span><span style="left:56.25%">60</span><span style="left:81.25%">80</span></div>
+<div class="chart__xt">後刀面磨耗（µm）</div>
+</div>
+</div>
+<div>
+<figure class="win win--signal" data-video="即時訊號錄影">
+<video muted playsinline loop controls preload="none" poster="../assets/video/holder-live-signal-clean.jpg" aria-label="螢幕錄影：即時刀把訊號、頻譜與切削畫面"><source src="../assets/video/holder-live-signal-clean.mp4" type="video/mp4"></video>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="sth-h">
+<div class="wrap holders">
+<div>
+<h2 id="sth-h">智慧刀把，直接在主軸上<wbr>量測切削力。</h2>
+<p style="margin-top:1.1rem">以市售刀把改裝而成，訊號經藍牙傳出。</p>
+<dl class="spec">
+<div><dt>介面</dt><dd>BT／BBT 30、40、50 與 HSK63</dd></div>
+<div><dt>圖中型號</dt><dd>BT30-ER16A, BT40-ER25, HSK63A-ER25, MEGA10N, MEGA16N</dd></div>
+<div><dt>資料傳輸</dt><dd>藍牙</dd></div>
+<div><dt>專利</dt><dd>台灣專利已獲證，並在日本、美國、德國提出申請。</dd></div>
+</dl>
+</div>
+<div class="lineup">
+<figure><img src="../assets/img/holder-bt30-er16a.webp" alt="智慧刀把 BT30-ER16A" width="334" height="943" loading="lazy"></figure>
+<figure><img src="../assets/img/holder-bt40-er25.webp" alt="智慧刀把 BT40-ER25" width="334" height="1042" loading="lazy"></figure>
+<figure><img src="../assets/img/holder-hsk63a-er25.webp" alt="智慧刀把 HSK63A-ER25" width="334" height="771" loading="lazy"></figure>
+<figure><img src="../assets/img/holder-mega10n.webp" alt="智慧刀把 MEGA10N" width="334" height="1162" loading="lazy"></figure>
+<figure><img src="../assets/img/holder-mega16n.webp" alt="智慧刀把 MEGA16N" width="334" height="1162" loading="lazy"></figure>
+</div>
+</div>
+</section>
+
+<section class="scene" aria-labelledby="co-h">
+<div class="wrap co">
+<div class="win win--imts"><img src="../assets/img/photo-imts-2024-demo-clean.jpg" alt="2024 年芝加哥 IMTS 展示：架上的刀把與顯示訊號的筆電" width="1308" height="1086" loading="lazy"></div>
+<div>
+<h2 id="co-h">沃龍工業，2024 年成立，把難做的東西做出來。</h2>
+<ul class="facts">
+<li><b>2024</b><span>於芝加哥 IMTS 展示</span></li>
+<li><b>2024</b><span>入圍 SelectUSA Tech Pitch 決賽</span></li>
+<li><b>2026</b><span>高通台灣創新競賽第三名</span></li>
+<li><b>2026</b><span>Hi-Po Star</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="scene contact" id="contact" aria-labelledby="contact-h">
+<div class="wrap contact__grid">
+<div class="stack">
+<h2 id="contact-h">寄圖面或刀具給我們。</h2>
+<p class="lede">告訴我們材料和你想知道的事。訊息會直接送到創辦人暨執行長曾泳潤。</p>
+<p><a class="mail" href="mailto:frank@tmsgroup.tw">frank@tmsgroup.tw</a></p>
+<p class="form__note">按下按鈕會開啟你的郵件軟體，並帶入填好的內容。請在信中附上圖面，或直接寫信到上面的信箱。</p>
+</div>
+<form data-mailto="frank@tmsgroup.tw" action="mailto:frank@tmsgroup.tw" method="post" enctype="text/plain">
+<fieldset>
+<legend>你要寄什麼？</legend>
+<div class="choice">
+<label><input type="radio" name="request" value="drawing" checked> 圖面，要打樣</label>
+<label><input type="radio" name="request" value="tool" > 刀具，要測試</label>
+<label><input type="radio" name="request" value="process"> 改善現有的加工製程</label>
+</div>
+</fieldset>
+<div class="row">
+<div><label for="f-name">姓名</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+<div><label for="f-company">公司</label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
+</div>
+<div class="row">
+<div><label for="f-email">公司 Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+<div><label for="f-subject">材料、零件或刀具</label><input id="f-subject" name="subject" type="text" placeholder="例：Ti-6Al-4V 殼體、Ø10 端銑刀"></div>
+</div>
+<div><label for="f-message">你想知道什麼？</label><textarea id="f-message" name="message"></textarea></div>
+<div class="btns"><button class="btn" type="submit">用這些內容開啟郵件</button></div>
+<p class="form__note" data-sent hidden role="status">你的郵件軟體應該已經開啟。如果沒有，請寫信到 frank@tmsgroup.tw。</p>
+</form>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap foot__in">
+<span class="logo"><img src="../assets/logo/tms-logo-white.svg" alt="TMS" width="1922" height="1412" loading="lazy"></span>
+<p>沃龍工業股份有限公司，2024 年成立於台灣。<br><a href="mailto:frank@tmsgroup.tw">frank@tmsgroup.tw</a></p>
+<nav aria-label="頁尾選單">
+<ul>
+<li><a href="index.html">首頁</a></li>
+<li><a href="prototyping.html">打樣</a></li>
+<li><a href="tool-testing.html">刀具測試</a></li>
+<li><a href="#contact">聯絡我們</a></li>
+</ul>
+</nav>
+</div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

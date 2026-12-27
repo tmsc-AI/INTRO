@@ -303,6 +303,18 @@ td{font-family:var(--mono);font-size:.98rem;white-space:nowrap}
 td:last-child{font-weight:600}
 .tscroll{overflow-x:auto}
 
+/* ---------- language ---------- */
+.rail nav .lang{white-space:nowrap}
+@media (max-width:560px){.nav__contact{display:none}}
+:lang(zh-Hant){--sans:"Archivo","Noto Sans TC","PingFang TC","Microsoft JhengHei","微軟正黑體",system-ui,sans-serif;--mono:"JetBrains Mono","Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace}
+html:lang(zh-Hant) body{font-family:var(--sans);line-height:1.7;line-break:strict}
+html:lang(zh-Hant) :is(h1,h2,h3){line-height:1.24;letter-spacing:0;font-weight:700}
+html:lang(zh-Hant) h1{font-size:clamp(1.95rem,4vw,3.7rem)}
+html:lang(zh-Hant) h2{font-size:clamp(1.55rem,2.7vw,2.55rem)}
+html:lang(zh-Hant) .screen h3{line-height:1.45;font-weight:600}
+html:lang(zh-Hant) :is(.win--wide,.win--tall,.win--photo) h2{font-size:clamp(1.4rem,2.1vw,2rem)}
+html:lang(zh-Hant) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .vload::before{animation:none;width:100%;opacity:.5}
